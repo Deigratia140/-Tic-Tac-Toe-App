@@ -1,20 +1,15 @@
-import java.util.Scanner;
-
-public class UserInputUC3 {
-
-    public static int getSlotInput() {
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a slot number (1-9): ");
-        int slot = sc.nextInt();
-
-        return slot;
+public class SlotToIndex {
+    public static int[] convertSlot(int slot) {
+        int index = slot-1;
+        int row=index/3;
+        int col=index%3;
+        return new int[]{row,col};
     }
-
-    public static void main(String[] args) {
-
-        int selectedSlot = getSlotInput();
-
-        System.out.println("You selected slot: " + selectedSlot);
+    public static void main(String[] args){
+        int slot = 5;
+        int[] result = convertSlot(slot);
+        System.out.println("Slot: " + slot);
+        System.out.println("Row: " + result[0]);
+        System.out.println("Column: " + result[1]);
     }
 }
